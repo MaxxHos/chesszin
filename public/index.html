@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chesszin — xadrez das capivaras</title>
+<link rel="icon" href="capybara.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1><img src="capybara.svg" alt="" width="36" height="36"> Chesszin</h1>
+  <nav>
+    <button data-mode="openings" class="tab active">Aberturas</button>
+    <button data-mode="puzzles" class="tab">Puzzles</button>
+  </nav>
+</header>
+<main>
+  <div id="board" role="grid" aria-label="Tabuleiro"></div>
+  <aside>
+    <select id="pick" aria-label="Escolha o exercício"></select>
+    <p id="msg" aria-live="polite"></p>
+    <div class="row">
+      <button id="hint">Dica</button>
+      <button id="restart">Reiniciar</button>
+      <button id="next">Próximo</button>
+    </div>
+    <ol id="history"></ol>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

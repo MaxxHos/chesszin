@@ -1,0 +1,27 @@
+:root { --light: #eeeed2; --dark: #769656; --bg: #f4efe6; --fg: #2b2b2b; --accent: #a0703f; --panel: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1e1b18; --fg: #eee; --panel: #2a2622; } }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; }
+h1 { margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 8px; }
+button, select { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #0003; background: var(--panel); color: var(--fg); cursor: pointer; }
+.tab.active, button:hover { background: var(--accent); color: #fff; }
+main { display: flex; flex-wrap: wrap; gap: 16px; padding: 0 16px 24px; justify-content: center; }
+#board { width: min(92vw, 560px); aspect-ratio: 1; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); border-radius: 6px; overflow: hidden; box-shadow: 0 4px 16px #0004; }
+.sq { position: relative; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 0; cursor: pointer; }
+.sq.l { background: var(--light); } .sq.d { background: var(--dark); }
+.sq.last { box-shadow: inset 0 0 0 100vmax #f6f66980; }
+.sq.sel, .sq.hint { box-shadow: inset 0 0 0 100vmax #fbc02d99; }
+.sq.dot::after { content: ''; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: #0003; }
+.sq.coord::before { content: attr(data-c); position: absolute; left: 3px; bottom: 1px; font-size: 10px; opacity: .6; color: #000; }
+.p { font-size: min(9vw, 54px); line-height: 1; pointer-events: none; font-family: "Segoe UI Symbol", "DejaVu Sans", serif; }
+.p.w { color: #fff; -webkit-text-stroke: 1.5px #222; } .p.b { color: #222; -webkit-text-stroke: 1px #000; }
+.cap { width: 92%; height: 92%; pointer-events: none; }
+.cap.w { --f: #e9c99a; --s: #3b2414; } .cap.b { --f: #5a3a22; --s: #160c05; }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+aside { width: min(92vw, 320px); background: var(--panel); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+aside select { width: 100%; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+#msg { min-height: 3em; margin: 0; font-weight: 600; }
+#history { margin: 0; padding-left: 2em; columns: 2; font-family: ui-monospace, monospace; }
