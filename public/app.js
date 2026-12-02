@@ -2,8 +2,6 @@ import { Chess } from './chess.js';
 import { OPENINGS, PUZZLES } from './data.js';
 
 const $ = id => document.getElementById(id);
-const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', p: '♟︎' };
-const CAPY = c => `<svg class="cap ${c}" viewBox="0 0 45 45" aria-label="capivara"><g fill="var(--f)" stroke="var(--s)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="37" width="31" height="5" rx="2"/><path d="M11 37C10 29 14 23 22 21L33 20C40 21 41 30 39 37Z"/><ellipse cx="25" cy="9.5" rx="2.6" ry="2.2"/><path d="M31 21C31 13 27 8.5 20 8.5L10 9.5C5.5 9.8 3.5 12.5 3.5 16.5C3.5 21 6 24 10.5 24L25 25C29 25 31 23.5 31 21Z"/><path d="M16 37V31M27 37V31" fill="none"/></g><circle cx="17" cy="13.5" r="1.4" fill="var(--s)"/><ellipse cx="5.8" cy="14.6" rx="1" ry=".7" fill="var(--s)"/><path d="M4.5 20.5q2.5 1.2 5 0" fill="none" stroke="var(--s)" stroke-width="1"/></svg>`;
 const NAMES = { k: 'rei', q: 'dama', r: 'torre', b: 'bispo', n: 'capivara', p: 'peão' };
 
 const game = new Chess();
@@ -78,7 +76,7 @@ function render() {
     if (targets.includes(sq)) b.classList.add('dot');
     if (c === 0 || r === 7) { b.classList.add('coord'); b.dataset.c = (c === 0 ? rank + 1 : '') + (r === 7 ? 'abcdefgh'[file] : ''); }
     b.setAttribute('aria-label', sq + (p ? ` ${NAMES[p.type]} ${p.color === 'w' ? 'branco' : 'preto'}` : ''));
-    if (p) b.innerHTML = p.type === 'n' ? CAPY(p.color) : `<span class="p ${p.color}">${GLYPH[p.type]}</span>`;
+    if (p) b.innerHTML = `<img src="pieces/${p.color}${p.type.toUpperCase()}.svg" alt="">`;
     b.onclick = () => click(sq);
     board.append(b);
   }
